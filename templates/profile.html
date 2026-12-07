@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<div class="badge-tag">{{ current_user.role|capitalize }}</div>
+<h2>User Profile</h2>
+
+<div style="text-align: center; margin-bottom: 22px;">
+    <img src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}"
+         alt="Profile Picture"
+         style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--crimson); box-shadow: 0 6px 16px rgba(27, 36, 48, 0.16); margin-bottom: 10px;">
+    <h3 style="margin: 6px 0 2px;">{{ current_user.display_name }}</h3>
+    <p style="margin: 0; color: var(--muted);">{{ current_user.email }}</p>
+</div>
+
+<form method="POST" action="{{ url_for('profile') }}" enctype="multipart/form-data">
+    <div>
+        <label for="display_name">Display Name</label>
+        <input type="text" id="display_name" name="display_name" value="{{ current_user.display_name }}" required>
+    </div>
+
+    <div>
+        <label for="profile_img">Profile Picture (.jpg, .jpeg, .png)</label>
+        <input type="file" id="profile_img" name="profile_img" accept=".jpg,.jpeg,.png">
+    </div>
+
+    <div>
+        <button type="submit">Update Profile</button>
+        <a class="btn-pill" href="{{ url_for('students') }}">Back to Students</a>
+    </div>
+</form>
+{% endblock %}

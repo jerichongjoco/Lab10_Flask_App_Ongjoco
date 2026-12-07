@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<div class="badge-tag">{{ current_user.role|capitalize }}</div>
+<h2>Student Management Dashboard</h2>
+
+{% if current_user.role == 'admin' %}
+<form method="POST" action="{{ url_for('students') }}">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.full_name.label }}
+        {{ form.full_name(placeholder="Full Name") }}
+    </div>
+    <div>
+        {{ form.email.label }}
+        {{ form.email(placeholder="Student Email") }}
+    </div>
+    <div>
+        {{ form.course.label }}
+        {{ form.course(placeholder="e.g., BSECE 1") }}
+    </div>
+    <div>
+        {{ form.submit() }}
+    </div>
+</form>
+{% else %}
+<p style="color: var(--muted);">Viewer mode: You have read-only access to the student list.</p>
+{% endif %}
+
+<h3>Registered Students (Total: {{ students|length }})</h3>
+<ul>
+    {% for student in students %}
+    <li>
+        <div>
+            <strong>{{ student.full_name }}</strong> ({{ student.email }}) — {{ student.course }}
+        </div>
+        {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('delete_student', id=student.id) }}">Delete</a>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Activity 10 Flask Web App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-curve bg-curve-left"></div>
+    <div class="bg-curve bg-curve-right"></div>
+
+    <header class="hero-banner">
+        <svg class="wave-bg" viewBox="0 0 1440 270" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="bannerFade" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0d1117" />
+                    <stop offset="35%" stop-color="#161d27" />
+                    <stop offset="72%" stop-color="#4a101b" />
+                    <stop offset="100%" stop-color="#7c1629" />
+                </linearGradient>
+                <linearGradient id="redWaveDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#5a111f" stop-opacity="0.25" />
+                    <stop offset="55%" stop-color="#7e1529" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#9e1b32" stop-opacity="0.85" />
+                </linearGradient>
+                <linearGradient id="redWaveMid" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#3b0c15" stop-opacity="0.18" />
+                    <stop offset="60%" stop-color="#8c182d" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#b8223d" stop-opacity="0.75" />
+                </linearGradient>
+            </defs>
+
+            <rect width="1440" height="270" fill="url(#bannerFade)" />
+
+            <!-- Subtle red wavy layers blending into dark slate on the left -->
+            <path d="M0,95 C260,35 520,175 820,110 C1080,55 1270,130 1440,80 L1440,270 L0,270 Z" fill="url(#redWaveDeep)" />
+            <path d="M0,135 C310,195 610,65 930,145 C1150,200 1310,115 1440,140 L1440,270 L0,270 Z" fill="url(#redWaveMid)" />
+            <path d="M0,170 C360,115 690,235 1040,165 C1220,130 1340,185 1440,160 L1440,270 L0,270 Z" fill="#9e1b32" opacity="0.34" />
+            <path d="M0,202 C410,165 780,248 1150,192 C1290,170 1380,205 1440,190 L1440,270 L0,270 Z" fill="#7a1224" opacity="0.42" />
+
+            <!-- Smooth bottom wave transition into page background -->
+            <path d="M0,234 C460,196 960,266 1440,218 L1440,270 L0,270 Z" fill="#f3f5f8" />
+        </svg>
+
+        <div class="hero-inner">
+            <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo">
+            <h1>Activity 10 Flask Web App</h1>
+        </div>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash-message">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>© 2026 Technological University of the Philippines – Manila | Activity 10 Flask App</footer>
+</body>
+</html>
